@@ -6,21 +6,56 @@
         xmlns:local="clr-namespace:KolekcjaBinding"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <Style TargetType="DataGridCell" x:Key="MyDatagridRow">
+            <Setter Property="Background" Value="#fff"/>
+            <Setter Property="BorderBrush" Value="#e0e0e0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="1,1,1,1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Beige"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Label Content="Lista produktów" HorizontalContentAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="White" Background="BurlyWood"/>
-        <DataGrid Grid.Row="1" Name="dtgLista" AutoGenerateColumns="False">
+        <DataGrid Grid.Row="1" Name="dtgLista" AutoGenerateColumns="False" SelectionMode="Single" IsReadOnly="True" GridLinesVisibility="None" AlternatingRowBackground="AliceBlue" Background="Transparent" BorderBrush="Transparent" CellStyle="{StaticResource MyDatagridRow}">
+
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Symbol" Width="*" Binding="{Binding Symbol}"/>
+                <DataGridTextColumn Header="Symbol" Width="auto" Binding="{Binding Symbol}"/>
                 <DataGridTextColumn Header="Nazwa" Width="*" Binding="{Binding Nazwa}"/>
-                <DataGridTextColumn Header="Ilość" Width="*" Binding="{Binding LiczbaSztuk}"/>
-                <DataGridTextColumn Header="Magazyn" Width="*" Binding="{Binding Magazyn}"/>
+                <DataGridTextColumn Header="Ilość" Width="auto" Binding="{Binding LiczbaSztuk}"/>
+                <DataGridTextColumn Header="Magazyn" Width="auto" Binding="{Binding Magazyn}"/>
             </DataGrid.Columns>
         </DataGrid>
-        <Button Grid.Row="2" Width="120" Height="100" Content="Usuń" Name="usunProdukt" Click="usunProdukt_Click"/>
+        <Button Grid.Row="2" Width="120" Height="50" Content="Usuń" Name="usunProdukt" Click="usunProdukt_Click"/>
+        
+        <StackPanel Grid.Column="1" Grid.RowSpan="3" Name="formularz">
+            <Label Content="Symbol:" HorizontalAlignment="Left" FontWeight="Bold"/>
+            <TextBox Name="Symbol" Height="40" Margin="5" Text="{Binding Symbol}"/>
+            <Label Content="Nazwa:" HorizontalAlignment="Left" FontWeight="Bold"/>
+            <TextBox Name="Nazwa" Height="40" Margin="5" Text="{Binding Nazwa}"/>
+            <Label Content="Ilość:" HorizontalAlignment="Left" FontWeight="Bold"/>
+            <TextBox Name="LiczbaSztuk" Height="40" Margin="5" Text="{Binding LiczbaSztuk}"/>
+            <Label Content="Magazyn:" HorizontalAlignment="Left" FontWeight="Bold"/>
+            <TextBox Name="Magazyn" Height="40" Margin="5" Text="{Binding Magazyn}"/>
+            <Button Content="Dodaj" Width="120" Height="50" Margin="10" Name="dodajProdukt" Click="dodajProdukt_Click"/>
+        </StackPanel>
+        
     </Grid>
 </Window>

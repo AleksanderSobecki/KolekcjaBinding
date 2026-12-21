@@ -18,6 +18,7 @@ namespace KolekcjaBinding
     public partial class MainWindow : Window
     {
         private ObservableCollection<Produkt>? _listaProduktow = null;
+        Produkt newprodukt;
         public MainWindow()
         {
             InitializeComponent();
@@ -33,11 +34,38 @@ namespace KolekcjaBinding
             _listaProduktow.Add(new Produkt("DZ-12", "długopis kulkowy", 280, "Katowice 2"));
 
             dtgLista.ItemsSource = _listaProduktow;
+            newprodukt = new Produkt();
+            formularz.DataContext = newprodukt;
         }
 
         private void usunProdukt_Click(object sender, RoutedEventArgs e)
         {
-            _listaProduktow.Remove((Produkt)dtgLista.SelectedItem);
+            var todelete = (Produkt)dtgLista.SelectedItem;
+            var result = MessageBox.Show("Czy na pewno chcesz usunąć produkt?" + Environment.NewLine + todelete.ToString(), "", MessageBoxButton.YesNo);
+            if(result == MessageBoxResult.Yes)
+            {
+                _listaProduktow.Remove(todelete);
+            }
+            
+        }
+
+        private void dodajProdukt_Click(object sender, RoutedEventArgs e)
+        {
+            if(Int32.TryParse(LiczbaSztuk.Text, out int liczbaSztuk))
+            {
+                var np = new Produkt(newprodukt.Symbol, newprodukt.Nazwa, newprodukt.LiczbaSztuk, newprodukt.Magazyn);
+                _listaProduktow.Add(np);
+
+                Symbol.Text = String.Empty;
+                Nazwa.Text = String.Empty;
+                LiczbaSztuk.Text = String.Empty;
+                Magazyn.Text = String.Empty;
+            } else
+            {
+                MessageBox.Show("Błąd: Nieprawidłowa ilość produktu!");
+            }
+            
+            
         }
     }
 }

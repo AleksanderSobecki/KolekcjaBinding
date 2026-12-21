@@ -12,6 +12,13 @@ namespace KolekcjaBinding
         public int LiczbaSztuk { get; set; }
         public string Magazyn { get; set; }
 
+        public Produkt()
+        {
+            Symbol = String.Empty;
+            Nazwa = String.Empty;
+            LiczbaSztuk = 0;
+            Magazyn = String.Empty;
+        }
         public Produkt(string sym, string naz, int lszt, string mag)
         {
             Symbol = sym;
